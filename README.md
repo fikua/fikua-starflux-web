@@ -36,7 +36,7 @@ npm run dev     # build + rebuild on change
 ## Hosting
 
 - **Production:** Cloudflare Workers Static Assets (project `fikua-starflux-web`), custom domain `starflux.fikua.com`, serving `dist/`.
-- **Deploy:** every push to `main` runs `.github/workflows/deploy.yml`: `node build.js`, then `wrangler deploy` (shared `worker-deploy.yml` of `fikua-ci-workflows`, fikua-docs ADR 0019).
+- **Deploy:** every push to `main` runs `.github/workflows/deploy.yml`: `node build.js`, then `wrangler deploy` (shared `worker-deploy.yml` of `fikua-platform-ci-workflows`, fikua-docs ADR 0019).
 - **DNS:** Workers custom domains manage their own hostname — no separate DNS record is declared in `fikua-platform-iac` (see that repo's `tofu/cloudflare-fikua-com.tf` for why).
 
 ## Content updates
