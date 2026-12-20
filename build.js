@@ -9,7 +9,7 @@ const TEMPLATES = path.join(ROOT, 'templates');
 const CONTENT = path.join(ROOT, 'content');
 const SITE_URL = 'https://starflux.fikua.com';
 
-const LANGS = ['en', 'es', 'ca', 'fr'];
+const LANGS = ['ca', 'es', 'en', 'fr'];
 const DEFAULT_LANG = 'en';
 
 const LANG_NAMES = { en: 'English', es: 'Español', ca: 'Català', fr: 'Français' };
@@ -69,6 +69,20 @@ function softwareJsonLd(c, lang) {
   return JSON.stringify(data);
 }
 
+// The legal texts and the list of projects are those of fikua.com, which has no
+// French: a French page links to the English ones.
+const FIKUA_PATHS = {
+  ca: ['projectes', 'avis-legal', 'privacitat'],
+  es: ['proyectos', 'aviso-legal', 'privacidad'],
+  en: ['projects', 'legal-notice', 'privacy'],
+};
+
+function fikuaLinks(lang) {
+  const site = FIKUA_PATHS[lang] ? lang : 'en';
+  const [projects, notice, privacy] = FIKUA_PATHS[site].map(p => `https://fikua.com/${site}/${p}/`);
+  return { fikua_projects: projects, fikua_notice: notice, fikua_privacy: privacy };
+}
+
 function build() {
   console.log('Building starflux.fikua.com...');
 
@@ -103,9 +117,8 @@ function build() {
     const langDir = path.join(DIST, lang);
     ensureDir(langDir);
 
-    const otherLangs = LANGS.filter(l => l !== lang);
-    const langSwitcher = otherLangs
-      .map(l => `<a href="/${l}/" hreflang="${l}">${LANG_NAMES[l]}</a>`)
+    const langSwitcher = LANGS
+      .map(l => `<a href="/${l}/" lang="${l}" hreflang="${l}"${l === lang ? ' aria-current="true"' : ''}>${LANG_NAMES[l]}</a>`)
       .join('');
 
     const homeContent = render(homeTemplate, {
@@ -177,15 +190,12 @@ function build() {
       page_description: c.meta.description,
       page_url: `${SITE_URL}/${lang}/`,
       hreflang_links: hreflangFor(),
-      lang_current: lang.toUpperCase(),
       lang_switcher: langSwitcher,
       nav_features: c.nav.features,
       nav_roadmap: c.nav.roadmap,
       nav_download: c.nav.download,
-      fikua_body: fmt(c.fikua.body, {
-        fikua: '<a href="https://fikua.com" target="_blank" rel="noopener">Fikua</a>',
-      }),
-      footer_license: c.footer.license,
+      ...Object.fromEntries(Object.entries(c.footer).map(([key, value]) => [`footer_${key}`, value])),
+      ...fikuaLinks(lang),
       software_jsonld: softwareJsonLd(c, lang),
       content: homeContent,
     });

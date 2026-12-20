@@ -16,9 +16,7 @@
     <meta property="og:url" content="{{page_url}}">
     <meta name="twitter:card" content="summary">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/main.css">
 
     <script type="application/ld+json">{{software_jsonld}}</script>
@@ -27,25 +25,25 @@
     <div class="starfield" aria-hidden="true"></div>
     <div class="gridfield" aria-hidden="true"></div>
 
-    <nav class="nav">
+    <nav class="nav" aria-label="Starflux">
         <div class="nav-inner">
             <a href="/{{lang}}/" class="nav-brand">
-                <svg viewBox="0 0 64 64" fill="none" role="img" aria-label="Starflux">
-                    <circle cx="32" cy="32" r="30" fill="#0d1220"/>
-                    <circle cx="32" cy="32" r="22" stroke="#2a3760" stroke-width="1"/>
-                    <path d="M12 40 L22 33 L30 37 L40 20 L48 25 L56 13" stroke="#7dd3fc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                    <circle cx="40" cy="20" r="3.2" fill="#7dd3fc"/>
+                <svg viewBox="0 0 500 500" fill="none" aria-hidden="true">
+                    <g stroke-width="52" stroke-linecap="round">
+                        <line x1="250" y1="220" x2="250" y2="35" stroke="#E1241A"/>
+                        <line x1="276" y1="235" x2="436" y2="142" stroke="#F6C915"/>
+                        <line x1="276" y1="265" x2="436" y2="357" stroke="#FFFFFF"/>
+                        <line x1="250" y1="280" x2="250" y2="465" stroke="#4F86DE"/>
+                        <line x1="224" y1="265" x2="64" y2="357" stroke="#F6C915"/>
+                        <line x1="224" y1="235" x2="64" y2="142" stroke="#FFFFFF"/>
+                    </g>
                 </svg>
                 Starflux
             </a>
             <div class="nav-links">
                 <a href="#features" class="hide-mobile">{{nav_features}}</a>
                 <a href="#roadmap" class="hide-mobile">{{nav_roadmap}}</a>
-                <a href="https://github.com/fikua/fikua-starflux" target="_blank" rel="noopener">GitHub</a>
-                <div class="lang-switcher">
-                    <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false">{{lang_current}} ▾</button>
-                    <div class="lang-dropdown">{{lang_switcher}}</div>
-                </div>
+                <a href="https://github.com/fikua/fikua-starflux" class="hide-mobile" target="_blank" rel="noopener">GitHub</a>
                 <a href="#download" class="btn-download-nav">{{nav_download}}</a>
             </div>
         </div>
@@ -55,29 +53,18 @@
         {{content}}
     </main>
 
-    <div class="fikua-strip">
-        <div class="fikua-strip-inner">
-            <svg viewBox="0 0 500 500" fill="none" aria-hidden="true">
-                <line x1="250.00" y1="220.00" x2="250.00" y2="35.00" stroke="#E1241A" stroke-width="52" stroke-linecap="round"/>
-                <line x1="275.98" y1="235.00" x2="436.20" y2="142.50" stroke="#F6C915" stroke-width="52" stroke-linecap="round"/>
-                <line x1="275.98" y1="265.00" x2="436.20" y2="357.50" stroke="#1A1A1A" stroke-width="52" stroke-linecap="round"/>
-                <line x1="250.00" y1="280.00" x2="250.00" y2="465.00" stroke="#1A4C9C" stroke-width="52" stroke-linecap="round"/>
-                <line x1="224.02" y1="265.00" x2="63.80" y2="357.50" stroke="#F6C915" stroke-width="52" stroke-linecap="round"/>
-                <line x1="224.02" y1="235.00" x2="63.80" y2="142.50" stroke="#1A1A1A" stroke-width="52" stroke-linecap="round"/>
-            </svg>
-            <p>{{fikua_body}}</p>
-        </div>
-    </div>
-
     <footer class="footer">
         <div class="footer-inner">
-            <span>{{footer_license}}</span>
-            <div class="footer-links">
-                <a href="https://github.com/fikua/fikua-starflux" target="_blank" rel="noopener">GitHub</a>
-                <a href="https://github.com/fikua/fikua-starflux/issues" target="_blank" rel="noopener">Issues</a>
-                <a href="https://github.com/fikua/fikua-starflux/discussions" target="_blank" rel="noopener">Discussions</a>
-                <a href="https://fikua.com" target="_blank" rel="noopener">fikua.com</a>
-            </div>
+            <span>{{footer_by}} <a href="{{fikua_projects}}">Fikua</a></span>
+            <nav class="footer-links" aria-label="{{footer_links_label}}">
+                <a href="{{fikua_notice}}">{{footer_notice}}</a>
+                <a href="{{fikua_privacy}}">{{footer_privacy}}</a>
+                <a href="https://github.com/fikua/fikua-starflux/blob/main/LICENSE">{{footer_license}}</a>
+                <a href="https://github.com/fikua/fikua-starflux/issues">Issues</a>
+                <a href="https://github.com/fikua/fikua-starflux/discussions">Discussions</a>
+                <a href="mailto:hola@fikua.com">hola@fikua.com</a>
+            </nav>
+            <nav class="footer-links" aria-label="{{footer_language}}">{{lang_switcher}}</nav>
         </div>
     </footer>
 

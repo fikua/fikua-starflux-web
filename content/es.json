@@ -27,12 +27,30 @@
     "title": "Diseñado para la sesión de observación",
     "sub": "Un flujo de trabajo completo desde los fotogramas FITS en bruto hasta una curva de luz publicable.",
     "items": [
-      { "title": "Series de imágenes FITS", "body": "Carga un solo archivo, varios archivos, o una carpeta entera de una sesión de observación." },
-      { "title": "Fotometría de apertura", "body": "Centroide de sub-píxel, suma de apertura y sustracción de fondo mediante anillo de cielo con sigma-clipping." },
-      { "title": "Curvas de luz diferenciales", "body": "Estrellas objetivo, comparación y control — nombradas e ilimitadas, no fijadas a tres." },
-      { "title": "Sesiones reanudables", "body": "Guarda y recupera posiciones de estrellas y resultados procesados — retoma una sesión interrumpida justo donde la dejaste." },
-      { "title": "Modo observador", "body": "Un tema de luz roja que preserva la visión nocturna en el telescopio, activable en directo sin reiniciar." },
-      { "title": "Exportación AAVSO", "body": "Exporta resultados en el formato AAVSO Extended File Format, listos para enviar." }
+      {
+        "title": "Series de imágenes FITS",
+        "body": "Carga un solo archivo, varios archivos, o una carpeta entera de una sesión de observación."
+      },
+      {
+        "title": "Fotometría de apertura",
+        "body": "Centroide de sub-píxel, suma de apertura y sustracción de fondo mediante anillo de cielo con sigma-clipping."
+      },
+      {
+        "title": "Curvas de luz diferenciales",
+        "body": "Estrellas objetivo, comparación y control — nombradas e ilimitadas, no fijadas a tres."
+      },
+      {
+        "title": "Sesiones reanudables",
+        "body": "Guarda y recupera posiciones de estrellas y resultados procesados — retoma una sesión interrumpida justo donde la dejaste."
+      },
+      {
+        "title": "Modo observador",
+        "body": "Un tema de luz roja que preserva la visión nocturna en el telescopio, activable en directo sin reiniciar."
+      },
+      {
+        "title": "Exportación AAVSO",
+        "body": "Exporta resultados en el formato AAVSO Extended File Format, listos para enviar."
+      }
     ]
   },
   "pipeline": {
@@ -40,9 +58,18 @@
     "title": "El pipeline de medición",
     "sub": "Tres pasos por cada estrella seleccionada, de cuentas en bruto a una magnitud diferencial.",
     "steps": [
-      { "title": "Centroide", "body": "Refina una posición de píxel aproximada a un centro de masas de sub-píxel, ponderado por la intensidad ADU." },
-      { "title": "Suma de apertura", "body": "Suma los ADU dentro del radio r_ap del centroide, con ponderación de borde a nivel de sub-píxel." },
-      { "title": "Sustracción de cielo", "body": "Resta el fondo del anillo de cielo con sigma-clipping para obtener el flujo neto." }
+      {
+        "title": "Centroide",
+        "body": "Refina una posición de píxel aproximada a un centro de masas de sub-píxel, ponderado por la intensidad ADU."
+      },
+      {
+        "title": "Suma de apertura",
+        "body": "Suma los ADU dentro del radio r_ap del centroide, con ponderación de borde a nivel de sub-píxel."
+      },
+      {
+        "title": "Sustracción de cielo",
+        "body": "Resta el fondo del anillo de cielo con sigma-clipping para obtener el flujo neto."
+      }
     ]
   },
   "download": {
@@ -57,11 +84,26 @@
     "title": "Hoja de ruta",
     "sub": "Alpha prevista para diciembre de 2026, Beta en 2027. Todavía no hay fecha fijada para v1.0.0.",
     "items": [
-      { "status": "done", "body": "Pipeline de medición principal: cargar FITS → marcar estrellas → fotometría de apertura → curva de luz diferencial → guardar/exportar." },
-      { "status": "done", "body": "Estrellas nombradas/múltiples, sesiones reanudables, control de tolerancia de error, metadatos de cabecera en el selector de estrellas." },
-      { "status": "done", "body": "UI de configuración, gráfico de deriva de seguimiento de estrellas, corrección de inclinación, exportación AAVSO, detección automática de estrellas." },
-      { "status": "done", "body": "Procesamiento por carpeta vigilada, búsqueda de variables en todo el campo, análisis de periodo Lomb-Scargle." },
-      { "status": "next", "body": "Validación cruzada de los resultados fotométricos frente a FotoDif, y después la primera versión alpha etiquetada." }
+      {
+        "status": "done",
+        "body": "Pipeline de medición principal: cargar FITS → marcar estrellas → fotometría de apertura → curva de luz diferencial → guardar/exportar."
+      },
+      {
+        "status": "done",
+        "body": "Estrellas nombradas/múltiples, sesiones reanudables, control de tolerancia de error, metadatos de cabecera en el selector de estrellas."
+      },
+      {
+        "status": "done",
+        "body": "UI de configuración, gráfico de deriva de seguimiento de estrellas, corrección de inclinación, exportación AAVSO, detección automática de estrellas."
+      },
+      {
+        "status": "done",
+        "body": "Procesamiento por carpeta vigilada, búsqueda de variables en todo el campo, análisis de periodo Lomb-Scargle."
+      },
+      {
+        "status": "next",
+        "body": "Validación cruzada de los resultados fotométricos frente a FotoDif, y después la primera versión alpha etiquetada."
+      }
     ],
     "status_done": "hecho",
     "status_next": "siguiente",
@@ -69,10 +111,12 @@
     "changelog_label": "changelog",
     "readme_label": "tabla completa de funcionalidades"
   },
-  "fikua": {
-    "body": "Starflux es un proyecto de código abierto coordinado por {fikua}."
-  },
   "footer": {
+    "by": "Starflux · un proyecto de código abierto de",
+    "notice": "Aviso legal",
+    "privacy": "Privacidad",
+    "links_label": "Enlaces y textos legales",
+    "language": "Idioma",
     "license": "Licencia Apache 2.0"
   }
 }

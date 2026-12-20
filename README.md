@@ -10,11 +10,12 @@ Starflux is an open-source native desktop app for differential aperture photomet
 .
 ├── content/               One JSON file per language: en.json, es.json, ca.json, fr.json
 ├── templates/
-│   ├── base.html           Shared shell: nav, language switcher, Fikua strip, footer
+│   ├── base.html           Shared shell: header and footer of the Fikua sites
 │   └── home.html           Page content: hero, instrumentation, pipeline, download, roadmap
 ├── assets/
 │   ├── css/main.css        Observatory/instrument-panel aesthetic (own palette, not Fikua's)
-│   ├── js/main.js          Smooth-scroll + language-menu toggle
+│   ├── js/main.js          Smooth scroll
+│   ├── fonts/              Geist (SIL OFL), served from this site: no request to a font service
 │   └── img/favicon.svg
 ├── public/
 │   └── 404.html            Served at the root regardless of language
@@ -42,6 +43,10 @@ npm run dev     # build + rebuild on change
 ## Content updates
 
 Download links point at `fikua-starflux`'s GitHub Releases rather than hard-coded asset URLs, so nothing here needs updating when a new version ships — only when the platform matrix itself changes (README.md in `fikua-starflux` is the source of truth for supported platforms). Adding a fifth language means a new `content/<lang>.json` plus adding the code to `LANGS` in `build.js`.
+
+## Brand and legal texts
+
+The header and the footer follow fikua-docs `docs/brand.md`, "Webs"; the colours and the illustration are Starflux's own. The site stores nothing and has no analytics, so it uses the shared legal notice and privacy policy of fikua.com (fikua-docs `docs/legal.md`).
 
 ## License
 
