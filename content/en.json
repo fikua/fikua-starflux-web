@@ -9,7 +9,7 @@
     "download": "Download"
   },
   "hero": {
-    "eyebrow": "Open source · Go · Alpha targeted December 2026",
+    "eyebrow": "Open source · Go · Version {version} · in testing",
     "title_line1": "Light curve photometry,",
     "title_highlight": "measured",
     "title_rest": "precisely",
@@ -73,16 +73,16 @@
     ]
   },
   "download": {
-    "status": "Pre-alpha — no release published yet",
+    "status": "Version {version} · in testing",
     "title": "Download Starflux",
-    "sub": "Grab the {latest_release} once the alpha ships. Binaries are not code-signed yet: macOS Gatekeeper and Windows SmartScreen will warn on first launch.",
+    "sub": "Download the {latest_release}. Its results have not been compared with FotoDif yet. The installers are not signed: macOS and Windows show a warning the first time you open it.",
     "latest_release_label": "latest release",
-    "note": "macOS: right-click the app inside the mounted .dmg and choose \"Open\" instead of double-clicking (or run {cmd} from Terminal). Windows: click \"More info\" → \"Run anyway\" on the SmartScreen prompt.",
-    "all_releases": "All beta releases →"
+    "note": "macOS: drag the app to Applications, run {cmd} in Terminal and open it. Windows: click \"More info\" → \"Run anyway\" on the SmartScreen prompt.",
+    "all_releases": "All releases →"
   },
   "roadmap": {
     "title": "Roadmap",
-    "sub": "Alpha targeted for December 2026, Beta in 2027. No v1.0.0 date is set yet.",
+    "sub": "The app already covers the whole path, from the image to the light curve. Version 1.0 has no date.",
     "items": [
       {
         "status": "done",
@@ -102,7 +102,7 @@
       },
       {
         "status": "next",
-        "body": "Cross-validation of photometry results against FotoDif, then the first tagged alpha release."
+        "body": "Compare the photometry results with those of FotoDif, on the same image series."
       }
     ],
     "status_done": "done",

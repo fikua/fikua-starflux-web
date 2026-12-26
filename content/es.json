@@ -9,7 +9,7 @@
     "download": "Descargar"
   },
   "hero": {
-    "eyebrow": "Código abierto · Go · Alpha prevista para diciembre de 2026",
+    "eyebrow": "Código abierto · Go · Versión {version} · en pruebas",
     "title_line1": "Fotometría de curvas de luz,",
     "title_highlight": "medida",
     "title_rest": "con precisión",
@@ -73,16 +73,16 @@
     ]
   },
   "download": {
-    "status": "Pre-alpha — todavía no hay ninguna versión publicada",
+    "status": "Versión {version} · en pruebas",
     "title": "Descargar Starflux",
-    "sub": "Consigue la {latest_release} en cuanto se publique la alpha. Los binarios aún no están firmados: macOS Gatekeeper y Windows SmartScreen avisarán en el primer inicio.",
+    "sub": "Descarga la {latest_release}. Los resultados todavía no se han comparado con los de FotoDif. Los instaladores no están firmados: macOS y Windows avisan la primera vez que la abres.",
     "latest_release_label": "última versión",
-    "note": "macOS: haz clic derecho en la app dentro del .dmg montado y elige \"Abrir\" en lugar de doble clic (o ejecuta {cmd} desde Terminal). Windows: haz clic en \"Más información\" → \"Ejecutar de todos modos\" en el aviso de SmartScreen.",
-    "all_releases": "Todas las versiones beta →"
+    "note": "macOS: arrastra la aplicación a Aplicaciones, ejecuta {cmd} en el Terminal y ábrela. Windows: en el aviso de SmartScreen, haz clic en \"Más información\" → \"Ejecutar de todos modos\".",
+    "all_releases": "Todas las versiones →"
   },
   "roadmap": {
     "title": "Hoja de ruta",
-    "sub": "Alpha prevista para diciembre de 2026, Beta en 2027. Todavía no hay fecha fijada para v1.0.0.",
+    "sub": "La aplicación ya hace todo el recorrido, de la imagen a la curva de luz. La versión 1.0 no tiene fecha.",
     "items": [
       {
         "status": "done",
@@ -102,7 +102,7 @@
       },
       {
         "status": "next",
-        "body": "Validación cruzada de los resultados fotométricos frente a FotoDif, y después la primera versión alpha etiquetada."
+        "body": "Comparar los resultados fotométricos con los de FotoDif, con la misma serie de imágenes."
       }
     ],
     "status_done": "hecho",

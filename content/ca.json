@@ -9,7 +9,7 @@
     "download": "Descarrega"
   },
   "hero": {
-    "eyebrow": "Codi obert · Go · Alpha prevista per al desembre de 2026",
+    "eyebrow": "Codi obert · Go · Versió {version} · en proves",
     "title_line1": "Fotometria de corbes de llum,",
     "title_highlight": "mesurada",
     "title_rest": "amb precisió",
@@ -73,16 +73,16 @@
     ]
   },
   "download": {
-    "status": "Pre-alpha — encara no hi ha cap versió publicada",
+    "status": "Versió {version} · en proves",
     "title": "Descarrega Starflux",
-    "sub": "Aconsegueix la {latest_release} quan surti l'alpha. Els binaris encara no estan signats: macOS Gatekeeper i Windows SmartScreen avisaran en el primer inici.",
+    "sub": "Baixa la {latest_release}. Els resultats encara no s'han comparat amb els de FotoDif. Els instal·ladors no estan signats: el macOS i el Windows avisen el primer cop que l'obres.",
     "latest_release_label": "darrera versió",
-    "note": "macOS: fes clic dret a l'app dins el .dmg muntat i tria \"Obre\" en lloc de doble clic (o executa {cmd} des de Terminal). Windows: fes clic a \"Més informació\" → \"Executa igualment\" a l'avís de SmartScreen.",
-    "all_releases": "Totes les versions beta →"
+    "note": "macOS: arrossega l'aplicació a Aplicacions, executa {cmd} al Terminal i obre-la. Windows: a l'avís de SmartScreen, fes clic a \"Més informació\" → \"Executa igualment\".",
+    "all_releases": "Totes les versions →"
   },
   "roadmap": {
     "title": "Full de ruta",
-    "sub": "Alpha prevista per al desembre de 2026, Beta el 2027. Encara no hi ha data fixada per a v1.0.0.",
+    "sub": "L'aplicació ja fa tot el recorregut, de la imatge a la corba de llum. La versió 1.0 no té data.",
     "items": [
       {
         "status": "done",
@@ -102,7 +102,7 @@
       },
       {
         "status": "next",
-        "body": "Validació creuada dels resultats fotomètrics contra FotoDif, i després la primera versió alpha etiquetada."
+        "body": "Comparar els resultats fotomètrics amb els de FotoDif, amb la mateixa sèrie d'imatges."
       }
     ],
     "status_done": "fet",

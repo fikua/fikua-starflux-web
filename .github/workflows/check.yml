@@ -22,5 +22,8 @@ jobs:
       - name: Build
         run: node build.js
 
+      - name: Acceptance tests
+        run: npm test
+
       - name: Validate HTML
         run: npx --yes html-validate dist/**/*.html public/*.html

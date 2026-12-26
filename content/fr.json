@@ -9,7 +9,7 @@
     "download": "Télécharger"
   },
   "hero": {
-    "eyebrow": "Open source · Go · Alpha prévue pour décembre 2026",
+    "eyebrow": "Open source · Go · Version {version} · en phase de test",
     "title_line1": "Photométrie de courbes de lumière,",
     "title_highlight": "mesurée",
     "title_rest": "avec précision",
@@ -73,16 +73,16 @@
     ]
   },
   "download": {
-    "status": "Pré-alpha — aucune version publiée pour l'instant",
+    "status": "Version {version} · en phase de test",
     "title": "Télécharger Starflux",
-    "sub": "Récupérez la {latest_release} dès que l'alpha sera publiée. Les binaires ne sont pas encore signés : macOS Gatekeeper et Windows SmartScreen afficheront un avertissement au premier lancement.",
+    "sub": "Téléchargez la {latest_release}. Ses résultats n'ont pas encore été comparés à ceux de FotoDif. Les installateurs ne sont pas signés : macOS et Windows affichent un avertissement à la première ouverture.",
     "latest_release_label": "dernière version",
-    "note": "macOS : faites un clic droit sur l'application dans le .dmg monté et choisissez « Ouvrir » plutôt qu'un double-clic (ou exécutez {cmd} depuis le Terminal). Windows : cliquez sur « Plus d'infos » → « Exécuter quand même » dans l'avertissement SmartScreen.",
-    "all_releases": "Toutes les versions bêta →"
+    "note": "macOS : glissez l'application dans Applications, exécutez {cmd} dans le Terminal, puis ouvrez-la. Windows : cliquez sur « Plus d'infos » → « Exécuter quand même » dans l'avertissement SmartScreen.",
+    "all_releases": "Toutes les versions →"
   },
   "roadmap": {
     "title": "Feuille de route",
-    "sub": "Alpha prévue pour décembre 2026, Bêta en 2027. Aucune date fixée pour la v1.0.0.",
+    "sub": "L'application couvre déjà tout le parcours, de l'image à la courbe de lumière. La version 1.0 n'a pas de date.",
     "items": [
       {
         "status": "done",
@@ -102,7 +102,7 @@
       },
       {
         "status": "next",
-        "body": "Validation croisée des résultats photométriques par rapport à FotoDif, puis la première version alpha étiquetée."
+        "body": "Comparer les résultats photométriques à ceux de FotoDif, sur la même série d'images."
       }
     ],
     "status_done": "fait",

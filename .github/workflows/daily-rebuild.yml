@@ -1,0 +1,25 @@
+name: Daily rebuild
+
+# The site shows the latest version of Starflux, read from GitHub when it is
+# built (latest-version.js). This starts the Deploy workflow once a day, so a new
+# release appears without a commit here. The shared worker-deploy.yml does
+# nothing on a `schedule` event, so it is started with workflow_dispatch.
+on:
+  schedule:
+    - cron: '23 4 * * *'  # every day, 04:23 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  start-deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start the Deploy workflow on main
+        run: gh workflow run deploy.yml --ref main
