@@ -12,13 +12,15 @@ const ATTEMPTS = 3;
 const TIMEOUT_MS = 5000;
 const PAUSE_MS = 500;
 
+const TAG_URL = /^https:\/\/github\.com\/fikua\/fikua-starflux\/releases\/tag\/v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
+
 function versionFromTagUrl(location) {
-  const match = /\/releases\/tag\/v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(location ?? '');
+  const match = TAG_URL.exec(location ?? '');
   if (!match) throw new Error(`no stable release tag in "${location ?? ''}"`);
-  const version = match.slice(1).map(Number);
-  const firstDifference = version.map((n, i) => n - FIRST_RELIABLE[i]).find(d => d !== 0) ?? 0;
-  if (firstDifference < 0) throw new Error(`${version.join('.')} must not be used to measure`);
-  return version.join('.');
+  const version = match.slice(1).join('.');
+  const firstDifference = match.slice(1).map((n, i) => Number(n) - FIRST_RELIABLE[i]).find(d => d !== 0) ?? 0;
+  if (firstDifference < 0) throw new Error(`${version} must not be used to measure`);
+  return version;
 }
 
 async function redirectOf(url) {
