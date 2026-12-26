@@ -1,6 +1,8 @@
-// Runs the real `npm run build` in a copy of the repository, against a local
-// server that plays the address of GitHub with the latest release. Nothing
-// reaches the internet: any other address goes to a proxy that refuses it.
+// Runs the real build (what `npm run build` does) in a copy of the repository,
+// against a local server that plays the address of GitHub with the latest
+// release. Nothing reaches the internet: any other address goes to a proxy that
+// refuses it.
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const os = require('node:os');
@@ -46,7 +48,8 @@ async function newSite(t, answer) {
   });
   outside.on('connect', (req, socket) => {
     site.outside.push(req.url);
-    socket.destroy();
+    // An answer, not a cut: fetch opens the connection again and again after a cut.
+    socket.end('HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\n\r\n');
   });
   const port = await listen(github);
   const proxy = `http://127.0.0.1:${await listen(outside)}`;
@@ -62,6 +65,13 @@ async function newSite(t, answer) {
   });
   site.refuseConnections = () => stop(github);
   site.build = () => runBuild(site, env);
+  // The build as in the deploy, with no address given. The proxy refuses it, so
+  // it cannot end well: this tells what it asks for.
+  site.requestsByDefault = async () => {
+    const { STARFLUX_LATEST_URL, ...byDefault } = env;
+    const { output } = await runBuild(site, byDefault, ['--require', path.join(__dirname, 'record-requests.js')]);
+    return { output, requests: [...output.matchAll(/^REQUEST (.*)$/gm)].map(m => m[1]) };
+  };
   t.after(async () => {
     await Promise.all([stop(github), stop(outside)]);
     fs.rmSync(dir, { recursive: true, force: true });
@@ -69,10 +79,18 @@ async function newSite(t, answer) {
   return site;
 }
 
-function runBuild(site, env) {
+// The deploy runs `npm run build`. The tests run the same file with this Node,
+// so that script has to be exactly this one, with nothing before or after it.
+function assertBuildScript(site) {
+  const { prebuild, build, postbuild } = JSON.parse(fs.readFileSync(path.join(site.dir, 'package.json'), 'utf8')).scripts;
+  assert.deepEqual({ prebuild, build, postbuild }, { prebuild: undefined, build: 'node build.js', postbuild: undefined }, 'the tests run what `npm run build` runs');
+}
+
+function runBuild(site, env, nodeOptions = []) {
+  assertBuildScript(site);
   return new Promise((resolve, reject) => {
-    // Its own process group, to stop npm and the build together.
-    const child = spawn('npm', ['run', 'build'], { cwd: site.dir, env, detached: true });
+    // Its own process group, to stop the build and all that it starts.
+    const child = spawn(process.execPath, [...nodeOptions, path.join(site.dir, 'build.js')], { cwd: site.dir, env, detached: true });
     let output = '';
     let hung = false;
     child.stdout.on('data', d => { output += d; });
@@ -84,7 +102,7 @@ function runBuild(site, env) {
     child.on('error', reject);
     child.on('close', code => {
       clearTimeout(timer);
-      const outside = site.outside.length ? `\nIt tried to reach: ${site.outside.join(', ')}` : '';
+      const outside = site.outside.length ? `\nIt tried to reach: ${[...new Set(site.outside)].join(', ')}` : '';
       resolve({ code, hung, output: `${output}${outside}` });
     });
   });
@@ -117,8 +135,8 @@ function textOf(html) {
   return html
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style|svg|head)\b[\s\S]*?<\/\1>/gi, '')
-    .replace(/<\/?(?:a|span|strong|em|code|b|i)\b[^>]*>/gi, '')
-    .replace(/<[^>]*>/g, ' ')
+    .replace(/<\/?(?:a|span|strong|em|code|b|i)\b[^<>]*>/gi, '')
+    .replace(/<[^<>]*>/g, ' ')
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&(\w+);/g, (all, name) => ENTITIES[name] ?? all)
     .replace(/\s+/g, ' ')
@@ -127,7 +145,7 @@ function textOf(html) {
 
 function readPage(site, lang) {
   const html = fs.readFileSync(path.join(site.dist, lang, 'index.html'), 'utf8');
-  const sectionHtml = id => html.match(new RegExp(`<section[^>]*\\bid="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
+  const sectionHtml = id => html.match(new RegExp(String.raw`<section[^>]*\bid="${id}"[\s\S]*?</section>`))?.[0] ?? '';
   return {
     html,
     text: textOf(html),

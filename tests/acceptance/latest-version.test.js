@@ -1,10 +1,10 @@
 // fikua/fikua-starflux-web#14: which version of Starflux the web says.
-// Examples 1, 3, 4, 5 and the "must never happen". Example 7 is tried by a person.
+// Examples 1, 3, 4, 5 and the "must never happen".
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
 const path = require('node:path');
 const { describe, test } = require('node:test');
 const { ROOT, LANGS, RELEASES, STATE, redirectTo, latestIs, status, noAnswer, newSite, putPublished, snapshot, readPage } = require('./support.js');
+const { readWorkflows, isDaily, whyItDoesNotDeploy } = require('./workflows.js');
 
 // Texts that say that there is nothing to download yet.
 const NO_VERSIONS = {
@@ -50,6 +50,13 @@ describe('Which version the web says', { concurrency: 8 }, () => {
     }
   });
 
+  test('Example 1: the version is the one of fikua/fikua-starflux on GitHub, and no other place is asked', async t => {
+    const site = await newSite(t, latestIs('9.9.9'));
+    const { requests, output } = await site.requestsByDefault();
+    assert.deepEqual([...new Set(requests)], [`${RELEASES}/latest`], `what the build asks for:\n${output}`);
+    assert.deepEqual([...new Set(site.outside)], ['github.com:443'], 'what leaves the machine');
+  });
+
   test('Example 1 (how): the state is called "in testing" everywhere, never "alpha" or "beta"', async t => {
     const site = await newSite(t, latestIs('0.3.0'));
     await publish(site);
@@ -65,8 +72,8 @@ describe('Which version the web says', { concurrency: 8 }, () => {
     const site = await newSite(t, latestIs('0.3.0'));
     await publish(site);
     for (const lang of LANGS) assertSays(site, lang, '0.3.0');
-    // 0.10.0: the numbers are not single digits.
-    for (const [old, version] of [['0.3.0', '0.4.0'], ['0.4.0', '0.10.0']]) {
+    // 0.10.0: the numbers are not single digits. 1.0.0: newer, with smaller numbers after the first.
+    for (const [old, version] of [['0.3.0', '0.4.0'], ['0.4.0', '0.10.0'], ['0.10.0', '1.0.0']]) {
       site.answer = latestIs(version);
       await publish(site);
       for (const lang of LANGS) {
@@ -79,17 +86,18 @@ describe('Which version the web says', { concurrency: 8 }, () => {
   });
 
   test('Example 3: the web is generated and published at least once a day', () => {
-    const dir = path.join(ROOT, '.github', 'workflows');
-    const scheduled = fs.readdirSync(dir).filter(f => /\.ya?ml$/.test(f)).map(name => {
-      const text = fs.readFileSync(path.join(dir, name), 'utf8').replace(/(^|\s)#.*$/gm, '');
-      const crons = /^\s+schedule:/m.test(text) ? [...text.matchAll(/-\s*cron:\s*(['"]?)([^'"\n]+)\1/g)].map(m => m[2].trim()) : [];
-      return { name, text, crons };
-    // Any minute and hour; every day of the month, every month, every weekday.
-    }).filter(w => w.crons.some(c => /^\S+ \S+ \* \* \*$/.test(c)));
-    assert.notDeepEqual(scheduled, [], 'a workflow with a daily schedule');
-    assert.ok(scheduled.some(w => /deploy/i.test(w.text)), `a daily workflow publishes: ${scheduled.map(w => w.name)}`);
-    // worker-deploy.yml v2.3.0 only publishes on push and workflow_dispatch: on a schedule it does nothing, and ends green.
-    assert.deepEqual(scheduled.filter(w => w.text.includes('worker-deploy.yml@7f8992a7bec2461d9c2b6e60f4936616777bc954')).map(w => w.name), [], 'daily workflows that call a deploy that ignores the schedule');
+    const workflows = readWorkflows(ROOT);
+    const daily = Object.entries(workflows).filter(([, workflow]) => isDaily(workflow));
+    assert.notDeepEqual(daily, [], 'a workflow with a daily schedule');
+    const reasons = daily.map(([name, workflow]) => [name, whyItDoesNotDeploy(workflow)]);
+    assert.ok(reasons.some(([, why]) => why.length === 0), `a daily workflow starts the deploy:\n${reasons.map(([name, why]) => `${name}: ${why.join('; ')}`).join('\n')}`);
+
+    const deploy = workflows['deploy.yml'];
+    assert.ok(deploy, 'there is a deploy.yml');
+    assert.ok('workflow_dispatch' in deploy.on, 'deploy.yml can be started by another workflow');
+    // Any version of it: Renovate updates the SHA.
+    const publishes = Object.values(deploy.jobs).filter(job => !job.if && job.uses?.startsWith('fikua/fikua-platform-ci-workflows/.github/workflows/worker-deploy.yml@'));
+    assert.equal(publishes.length, 1, 'deploy.yml publishes with worker-deploy.yml, with no condition');
   });
 
   test('Example 4: with a draft or a pre-release after it, the web still says the latest stable version', async t => {
@@ -135,6 +143,22 @@ describe('Which version the web says', { concurrency: 8 }, () => {
     await site.refuseConnections();
     await assertStaysAsItWas(site, { asked: false });
   });
+
+  test('Example 5: GitHub fails twice and then answers: the web is published with the version', async t => {
+    const site = await newSite(t, (req, res) => (site.asked <= 2 ? status(503) : latestIs('0.3.0'))(req, res));
+    await publish(site);
+    for (const lang of LANGS) assertSays(site, lang, '0.3.0');
+  });
+
+  const OTHER_PLACES = {
+    'another repository': 'https://github.com/otro/repo/releases/tag/v7.0.0',
+    'another server': 'https://example.com/fikua/fikua-starflux/releases/tag/v9.9.9',
+  };
+  for (const [place, address] of Object.entries(OTHER_PLACES)) {
+    test(`Example 5: the answer is a version of ${place}: the web stays as it was`, async t => {
+      await assertStaysAsItWas(await newSite(t, redirectTo(address)));
+    });
+  }
 
   test('Never: the web recommends 0.2.0 (the latest version is 0.3.0)', async t => {
     const site = await newSite(t, latestIs('0.3.0'));

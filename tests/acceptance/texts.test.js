@@ -1,5 +1,5 @@
 // fikua/fikua-starflux-web#14: what the roadmap and the download block say.
-// Examples 2 and 6.
+// Examples 2 and 6, and the command of example 7, which a person tries on a Mac.
 const assert = require('node:assert/strict');
 const { describe, test } = require('node:test');
 const { LANGS, latestIs, newSite, readPage } = require('./support.js');
@@ -44,6 +44,9 @@ const NOT_YET = {
 };
 const FIRST_VERSION_TO_COME = /primera versi|premi[eè]re version|first\b.*\brelease/i;
 
+// The published application is starflux.app, in lower case.
+const OPEN_ON_MAC = 'xattr -cr /Applications/starflux.app';
+
 describe('What the web says', { concurrency: 4 }, () => {
   async function publishedSite(t) {
     const site = await newSite(t, latestIs('0.3.0'));
@@ -77,6 +80,17 @@ describe('What the web says', { concurrency: 4 }, () => {
         assert.notEqual(download, '', 'the page has a download block');
         const sentences = download.split(/(?<=[.!?])\s+/);
         assert.ok(sentences.some(s => /FotoDif/.test(s) && /compar/i.test(s) && NOT_YET[lang].test(s)), `it says it in one sentence:\n${download}`);
+      });
+    }
+  });
+
+  test('Example 7: the download block gives the exact command to open the application on a Mac', async t => {
+    const site = await publishedSite(t);
+    for (const lang of LANGS) {
+      await t.test(lang, () => {
+        const download = readPage(site, lang).section('download');
+        // Each command is xattr and what follows, up to the end of the path.
+        assert.deepEqual(download.match(/xattr(?: -\w+)*(?: [\w./]*\w)?/g), [OPEN_ON_MAC], `it gives it once:\n${download}`);
       });
     }
   });
