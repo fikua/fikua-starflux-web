@@ -17,7 +17,7 @@ jobs:
   frontends:
     permissions:
       contents: read
-    uses: fikua/fikua-platform-ci-workflows/.github/workflows/worker-deploy.yml@7f8992a7bec2461d9c2b6e60f4936616777bc954  # v2.3.0
+    uses: fikua/fikua-platform-ci-workflows/.github/workflows/worker-deploy.yml@af171dbfb66429705f8250284cee993ae5537c6d  # test
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
