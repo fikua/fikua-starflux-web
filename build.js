@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { latestVersion } = require('./latest-version');
 
 const ROOT = __dirname;
 const DIST = path.join(ROOT, 'dist');
@@ -83,8 +84,11 @@ function fikuaLinks(lang) {
   return { fikua_projects: projects, fikua_notice: notice, fikua_privacy: privacy };
 }
 
-function build() {
+async function build() {
   console.log('Building starflux.fikua.com...');
+
+  // First of all: without the version nothing is written, and the site stays as it was.
+  const version = await latestVersion();
 
   if (fs.existsSync(DIST)) fs.rmSync(DIST, { recursive: true });
   ensureDir(DIST);
@@ -122,7 +126,7 @@ function build() {
       .join('');
 
     const homeContent = render(homeTemplate, {
-      hero_eyebrow: c.hero.eyebrow,
+      hero_eyebrow: fmt(c.hero.eyebrow, { version }),
       hero_title_line1: c.hero.title_line1,
       hero_title_highlight: c.hero.title_highlight,
       hero_title_rest: c.hero.title_rest,
@@ -161,12 +165,12 @@ function build() {
       pipeline_3_title: c.pipeline.steps[2].title,
       pipeline_3_body: c.pipeline.steps[2].body,
 
-      download_status: c.download.status,
+      download_status: fmt(c.download.status, { version }),
       download_title: c.download.title,
       download_sub: fmt(c.download.sub, {
         latest_release: `<a href="https://github.com/fikua/fikua-starflux/releases/latest" target="_blank" rel="noopener">${c.download.latest_release_label}</a>`,
       }),
-      download_note: fmt(c.download.note, { cmd: '<code>xattr -cr Starflux.app</code>' }),
+      download_note: fmt(c.download.note, { cmd: '<code>xattr -cr /Applications/starflux.app</code>' }),
       download_all_releases: c.download.all_releases,
 
       roadmap_title: c.roadmap.title,
@@ -237,19 +241,26 @@ function build() {
   const robots = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
   fs.writeFileSync(path.join(DIST, 'robots.txt'), robots);
 
-  console.log(`Built ${allPages.length + 1} pages to dist/`);
+  console.log(`Built ${allPages.length + 1} pages to dist/, Starflux ${version}`);
+}
+
+function reportError(e) {
+  console.error('Build error:', e.message);
 }
 
 if (process.argv.includes('--watch')) {
-  build();
+  build().catch(reportError);
   console.log('Watching for changes...');
   for (const dir of [PUBLIC, ASSETS, TEMPLATES, CONTENT]) {
     if (!fs.existsSync(dir)) continue;
     fs.watch(dir, { recursive: true }, () => {
       console.log('Change detected, rebuilding...');
-      try { build(); } catch (e) { console.error('Build error:', e.message); }
+      build().catch(reportError);
     });
   }
 } else {
-  build();
+  build().catch(e => {
+    reportError(e);
+    process.exitCode = 1;
+  });
 }
